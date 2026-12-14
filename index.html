@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="noir">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taktika — event-агентство: свадьбы, корпоративы, частные вечеринки</title>
+<meta name="description" content="Taktika — event-агентство полного цикла с опытом 10+ лет. Организуем свадьбы, корпоративы, частные вечеринки и фестивали под ключ.">
+<meta property="og:title" content="Taktika — мы создаём события, которые западают в сердце">
+<meta property="og:description" content="Свадьбы, корпоративы, частные вечеринки и фестивали под ключ. Опыт 10+ лет, собственный штат.">
+<meta property="og:image" content="assets/img/hero.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121110'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' text-anchor='middle' fill='%23d9b26f'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="preload" as="image" href="assets/img/hero.jpg">
+<style>
+/* ============ THEMES ============ */
+:root{
+  --font-d:"Unbounded",system-ui,sans-serif;
+  --font-b:"Manrope",system-ui,sans-serif;
+  --r:18px; --r-sm:12px;
+  --wrap:1280px; --pad:clamp(20px,4vw,48px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --header:76px;
+}
+[data-theme="noir"]{ /* Ночь и шампанское */
+  --bg:#121110; --bg-2:#1b1917; --surface:#211f1c; --line:rgba(255,255,255,.1);
+  --ink:#f4efe7; --muted:#b3aa9d; --accent:#d9b26f; --accent-ink:#17130c; --accent-2:#f0d6a4;
+  --band:#d9b26f; --band-ink:#17130c;
+}
+[data-theme="ivory"]{ /* Слоновая кость и терракота */
+  --bg:#f6f1ea; --bg-2:#ede5da; --surface:#fffdf9; --line:rgba(30,20,10,.12);
+  --ink:#1d1814; --muted:#6c6157; --accent:#c2502e; --accent-ink:#fff; --accent-2:#e07a55;
+  --band:#1d1814; --band-ink:#f6f1ea;
+}
+[data-theme="emerald"]{ /* Изумруд и персик */
+  --bg:#0e2621; --bg-2:#12302a; --surface:#173a33; --line:rgba(255,255,255,.12);
+  --ink:#f3ede3; --muted:#a9bdb4; --accent:#f2b48c; --accent-ink:#1a120c; --accent-2:#ffd2b3;
+  --band:#f2b48c; --band-ink:#1a120c;
+}
+[data-theme="coral"]{ /* Коралл — смело и ярко */
+  --bg:#fff6f0; --bg-2:#ffe9dd; --surface:#ffffff; --line:rgba(20,20,20,.12);
+  --ink:#151515; --muted:#5f5751; --accent:#ff4f2b; --accent-ink:#fff; --accent-2:#ff8a3d;
+  --band:#ff4f2b; --band-ink:#fff;
+}
+
+/* ============ BASE ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--font-b);transition:background .5s var(--ease),color .5s var(--ease);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--font-d);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,4.6vw,64px)}
+h3{font-size:clamp(20px,1.8vw,26px);line-height:1.2}
+p{margin:0}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--font-b);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.lead{font-size:clamp(17px,1.4vw,20px);color:var(--muted);max-width:60ch}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--accent);color:var(--accent-ink);padding:12px 18px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+section{position:relative}
+.section{padding-block:clamp(80px,11vw,140px);min-height:100svh;display:flex;align-items:center}
+.section>.wrap{width:100%}
+.section-head{display:grid;gap:18px;margin-bottom:clamp(36px,5vw,64px)}
+
+/* ============ BUTTONS ============ */
+.btn{--b:var(--accent);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1px solid var(--b);background:var(--b);color:var(--accent-ink);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s;white-space:nowrap}
+.btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px -12px color-mix(in srgb,var(--accent) 70%,transparent)}
+.btn:hover svg{transform:translateX(4px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn--ghost:hover{border-color:var(--ink);box-shadow:none}
+.btn--light{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn--light:hover{border-color:#fff;background:rgba(255,255,255,.1);box-shadow:none}
+.link{position:relative;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
+.link:hover{background-size:100% 1px}
+
+/* ============ HEADER ============ */
+.header{position:fixed;inset:0 0 auto;z-index:50;height:var(--header);display:flex;align-items:center;transition:background .35s,backdrop-filter .35s,border-color .35s;border-bottom:1px solid transparent}
+.header.is-solid{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:inline-flex;align-items:baseline;gap:2px;font:800 24px/1 var(--font-d);letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.logo i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;transition:transform .4s var(--ease)}
+.logo:hover i{transform:scale(1.5)}
+.header:not(.is-solid) .logo,.header:not(.is-solid) .nav a{color:#fff}
+.nav{display:flex;gap:clamp(14px,2vw,30px)}
+.nav a{font-weight:600;font-size:15px;text-decoration:none;opacity:.82;transition:opacity .2s,color .2s;padding-block:12px;background:linear-gradient(var(--accent),var(--accent)) 0 85%/0 2px no-repeat;transition:background-size .35s var(--ease),opacity .2s}
+.nav a:hover,.nav a.is-active{opacity:1;background-size:100% 2px}
+.header .btn{min-height:44px;padding:0 20px;font-size:15px}
+.burger{display:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;position:relative}
+.header:not(.is-solid) .burger{border-color:rgba(255,255,255,.4)}
+.burger span{position:absolute;left:14px;right:14px;height:2px;background:var(--ink);transition:transform .3s var(--ease),opacity .2s}
+.header:not(.is-solid) .burger span{background:#fff}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:28px}
+.menu-open .burger span{background:var(--ink)!important}
+.menu-open .burger span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:45;background:var(--bg);padding:calc(var(--header) + 24px) var(--pad) 32px;display:flex;flex-direction:column;gap:8px;transform:translateY(-100%);transition:transform .5s var(--ease);visibility:hidden}
+.menu-open .mobile-menu{transform:none;visibility:visible}
+.menu-open .header{background:var(--bg)}
+.menu-open .header .logo{color:var(--ink)}
+.mobile-menu a:not(.btn){font:700 clamp(28px,8vw,44px)/1.25 var(--font-d);text-decoration:none;padding-block:6px;border-bottom:1px solid var(--line)}
+.mobile-menu .btn{margin-top:auto}
+
+/* ============ HERO ============ */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;overflow:hidden;isolation:isolate}
+.hero__bg{position:absolute;inset:0;z-index:-2}
+.hero__bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:heroZoom 2.4s var(--ease) forwards}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,8,6,.55) 0%,rgba(10,8,6,.25) 35%,rgba(10,8,6,.85) 100%)}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero__content{padding-top:calc(var(--header) + 40px);padding-bottom:clamp(36px,5vw,60px);display:grid;gap:26px}
+.hero .eyebrow{color:var(--accent-2)}
+.hero h1{font-size:clamp(40px,7.2vw,112px);font-weight:800;line-height:.98;max-width:14ch;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--accent-2)}
+.hero__sub{font-size:clamp(18px,1.8vw,24px);font-weight:500;color:rgba(255,255,255,.86)}
+.hero__row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+.hero__actions{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;gap:clamp(20px,4vw,48px);list-style:none;margin:0;padding:0}
+.facts b{display:block;font:700 clamp(22px,2.4vw,32px)/1 var(--font-d);color:#fff}
+.facts span{font-size:14px;color:rgba(255,255,255,.7)}
+[data-enter]>*{opacity:0;transform:translateY(24px);animation:enter .9s var(--ease) forwards}
+[data-enter]>*:nth-child(2){animation-delay:.12s}[data-enter]>*:nth-child(3){animation-delay:.24s}[data-enter]>*:nth-child(4){animation-delay:.36s}
+@keyframes enter{to{opacity:1;transform:none}}
+
+/* marquee */
+.marquee{background:var(--band);color:var(--band-ink);overflow:hidden;border-block:1px solid var(--line);transition:background .5s,color .5s}
+.marquee__track{display:flex;width:max-content;animation:marq 28s linear infinite}
+.marquee:hover .marquee__track{animation-play-state:paused}
+.marquee__group{display:flex;align-items:center;flex-shrink:0}
+.marquee__group span{font:700 clamp(20px,2.6vw,34px)/1 var(--font-d);padding:22px clamp(18px,2.4vw,34px);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
+.marquee__group i{width:12px;height:12px;border-radius:50%;background:currentColor;opacity:.5;flex-shrink:0}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ============ PHOTO FRAMES ============ */
+.frame{overflow:hidden;border-radius:var(--r);background:var(--bg-2)}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.frame:hover img,a:hover>.frame img,.card:hover .frame img{transform:scale(1.03)}
+
+/* ============ ABOUT ============ */
+.about__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.about__text{display:grid;gap:28px}
+.about__text .lead{color:var(--ink);font-size:clamp(18px,1.6vw,22px);line-height:1.55}
+.about__mission{padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;color:var(--muted)}
+.about__mission b{font:700 13px/1.6 var(--font-b);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.collage{position:relative;aspect-ratio:4/4.4}
+.collage .c-main{position:absolute;inset:0 0 14% 12%}
+.collage .c-small{position:absolute;left:0;bottom:0;width:46%;aspect-ratio:1;border:6px solid var(--bg);transition:border-color .5s}
+.badge{position:absolute;right:-6px;top:8%;background:var(--accent);color:var(--accent-ink);width:132px;height:132px;border-radius:50%;display:grid;place-items:center;text-align:center;font:700 13px/1.25 var(--font-b);animation:spin 18s linear infinite}
+.badge b{display:block;font:800 34px/1 var(--font-d)}
+.badge>div{animation:spin 18s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============ WHY ============ */
+.why{background:var(--bg-2);transition:background .5s}
+.why__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px 28px;display:flex;flex-direction:column;gap:16px;min-height:290px;transition:transform .3s var(--ease),border-color .3s,background .5s}
+.why-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.why-card__num{font:500 14px/1 var(--font-d);color:var(--muted)}
+.why-card__icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);margin-top:auto;transition:transform .4s var(--ease)}
+.why-card:hover .why-card__icon{transform:rotate(-8deg) scale(1.08)}
+.why-card__icon svg{width:28px;height:28px}
+.why-card p{color:var(--muted)}
+.why__photos{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-top:18px}
+.why__photos .frame{aspect-ratio:21/8}
+.why__photos .frame:last-child{aspect-ratio:auto}
+
+/* ============ SERVICES ============ */
+.svc__list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s,background .5s}
+.card:hover{transform:translateY(-2px);box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.card .frame{border-radius:0;aspect-ratio:4/3.1}
+.card__body{padding:28px 26px 26px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card__body p{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
+.card__cta{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--accent);background:none;border:0;padding-left:0;cursor:pointer;min-height:44px;text-align:left}
+.card__cta svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.card__cta:hover svg{transform:translateX(5px)}
+
+/* ============ PORTFOLIO ============ */
+.portfolio{background:var(--bg-2);transition:background .5s}
+.pf__grid{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:20px}
+.case{position:relative;display:block;border-radius:var(--r);overflow:hidden;color:#fff;text-decoration:none;cursor:pointer;border:0;padding:0;text-align:left;background:#000;min-height:300px;transition:transform .3s var(--ease)}
+.case:hover{transform:translateY(-2px)}
+.case:first-child{grid-row:span 2;min-height:620px}
+.case img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),opacity .4s}
+.case:hover img{transform:scale(1.03)}
+.case::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.82) 100%)}
+.case__body{position:absolute;inset:auto 0 0 0;z-index:1;padding:clamp(22px,3vw,36px);display:grid;gap:12px}
+.case__tag{justify-self:start;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px)}
+.case h3{font-size:clamp(20px,2vw,30px)}
+.case p{color:rgba(255,255,255,.8);max-width:52ch;font-size:16px}
+.case__more{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--accent-2)}
+.case__more svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.case:hover .case__more svg{transform:translateX(5px)}
+
+/* ============ REVIEWS ============ */
+.rev__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:32px 28px;display:flex;flex-direction:column;gap:22px;transition:transform .3s var(--ease),border-color .3s,background .5s}
+.quote:hover{transform:translateY(-2px);border-color:var(--accent)}
+.quote__mark{font:800 72px/.6 var(--font-d);color:var(--accent);height:34px}
+.quote blockquote{margin:0;font-size:16.5px;line-height:1.65;flex:1}
+.quote figcaption{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid var(--line)}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--font-d);background:var(--accent);color:var(--accent-ink);flex-shrink:0}
+.quote figcaption b{display:block;font-size:15px}
+.quote figcaption span{font-size:14px;color:var(--muted)}
+.stars{display:flex;gap:3px;color:var(--accent)}
+.stars svg{width:18px;height:18px}
+.rev__foot{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.rev__foot p{font:600 clamp(18px,1.6vw,22px)/1.3 var(--font-d)}
+
+/* ============ CONTACT ============ */
+.contact{color:#fff;isolation:isolate;overflow:hidden}
+.contact__bg{position:absolute;inset:0;z-index:-2}
+.contact__bg img{width:100%;height:100%;object-fit:cover}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(8,7,6,.92) 0%,rgba(8,7,6,.75) 45%,rgba(8,7,6,.45) 100%)}
+.contact__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.contact h2{font-size:clamp(34px,5vw,72px)}
+.contact .lead{color:rgba(255,255,255,.78)}
+.contact .eyebrow{color:var(--accent-2)}
+.channels{display:grid;gap:12px;margin-top:30px}
+.channel{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.16);text-decoration:none;transition:background .25s,transform .25s var(--ease),border-color .25s;min-height:60px}
+.channel:hover{background:rgba(255,255,255,.08);transform:translateX(4px);border-color:rgba(255,255,255,.4)}
+.channel img{width:30px;height:30px}
+.channel b{display:block;font-size:15px}.channel span{font-size:14px;color:rgba(255,255,255,.65)}
+
+/* ============ FORM ============ */
+.form-card{background:var(--surface);color:var(--ink);border-radius:calc(var(--r) + 6px);padding:clamp(24px,3vw,38px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6);transition:background .5s}
+.form-wrap>h3{margin-bottom:6px}
+.form-wrap>p{color:var(--muted);margin-bottom:22px;font-size:15px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px;grid-column:span 2}
+.field.half{grid-column:span 1}
+.field label{font-size:13px;font-weight:700;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:12px 14px;font-size:16px;transition:border-color .2s,box-shadow .2s,background .5s;appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.field .err{font-size:13px;color:#e5484d;min-height:0;display:none}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#e5484d}
+.field.invalid .err{display:block}
+.check{grid-column:span 2;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--accent);flex-shrink:0;margin-top:2px}
+.check.invalid{color:#e5484d}
+.check button{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:inherit}
+.form .btn{grid-column:span 2;width:100%}
+.form .btn[disabled]{opacity:.6;pointer-events:none}
+.form-status{grid-column:span 2;font-size:14px;color:var(--muted);text-align:center;min-height:1px}
+.success{display:none;text-align:center;padding:30px 10px;gap:14px;justify-items:center}
+.success.show{display:grid}
+.success__icon{width:72px;height:72px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;animation:pop .6s var(--ease)}
+.success__icon svg{width:34px;height:34px}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.success p{color:var(--muted)}
+.honeypot{position:absolute;left:-9999px}
+
+/* ============ FOOTER ============ */
+.footer{background:var(--bg);border-top:1px solid var(--line);padding-block:72px 32px}
+.footer__top{display:grid;grid-template-columns:1.2fr 2fr auto;gap:40px;align-items:start;padding-bottom:48px;border-bottom:1px solid var(--line)}
+.footer__top>div>p{color:var(--muted);margin-top:14px;max-width:30ch;font-size:15px}
+.footer__nav{display:grid;grid-template-columns:repeat(3,auto);gap:10px 40px;justify-content:start}
+.footer__nav a{text-decoration:none;color:var(--muted);font-weight:600;padding-block:10px;transition:color .2s}
+.footer__nav a:hover{color:var(--ink)}
+.socials{display:flex;gap:10px;margin-top:22px}
+.socials a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:transform .25s var(--ease),border-color .25s,background .25s}
+.socials a:hover{transform:translateY(-3px);border-color:var(--accent);background:var(--surface)}
+.socials img{width:22px;height:22px}
+.footer__bottom{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;padding-top:28px;font-size:14px;color:var(--muted)}
+.footer__bottom nav{display:flex;flex-wrap:wrap;gap:6px 24px}
+.footer__bottom button{background:none;border:0;padding:10px 0;color:inherit;cursor:pointer;font-size:14px}
+.footer__bottom button:hover{color:var(--ink)}
+.footer__word{font:800 clamp(64px,17vw,250px)/.8 var(--font-d);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--line);margin-top:48px;user-select:none;white-space:nowrap;overflow:hidden}
+
+/* ============ DIALOGS ============ */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(720px,calc(100vw - 24px));width:100%;max-height:calc(100svh - 24px)}
+dialog::backdrop{background:rgba(5,4,3,.72);backdrop-filter:blur(6px)}
+dialog[open]{animation:dlg .45s var(--ease)}
+@keyframes dlg{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.dlg{position:relative;background:var(--surface);border-radius:calc(var(--r) + 6px);overflow:auto;max-height:calc(100svh - 24px)}
+.dlg__close{position:absolute;top:14px;right:14px;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .3s var(--ease),background .2s}
+.dlg__close:hover{transform:rotate(90deg);background:rgba(0,0,0,.7)}
+.dlg__close svg{width:20px;height:20px}
+.dlg .form-card{box-shadow:none;border-radius:0}
+.dlg__photos{display:grid;grid-template-columns:1.4fr 1fr;gap:6px}
+.dlg__photos img{width:100%;height:280px;object-fit:cover}
+.dlg__body{padding:clamp(24px,3.4vw,40px);display:grid;gap:16px}
+.dlg__body p{color:var(--muted)}
+.dlg__meta{display:flex;flex-wrap:wrap;gap:8px}
+.doc h3{margin-top:10px;font-size:18px}
+.doc ul{margin:0;padding-left:20px;color:var(--muted)}
+
+/* ============ THEME SWITCHER ============ */
+.themes{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 12px 30px -12px rgba(0,0,0,.4)}
+.themes__label{font-size:12px;font-weight:700;padding:0 8px 0 10px;color:var(--muted)}
+.themes button{width:36px;height:36px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .25s var(--ease),border-color .2s;position:relative}
+.themes button::after{content:"";position:absolute;inset:-6px}
+.themes button:hover{transform:scale(1.12)}
+.themes button[aria-pressed="true"]{border-color:var(--ink)}
+.themes [data-set="noir"]{background:linear-gradient(135deg,#121110 50%,#d9b26f 50%)}
+.themes [data-set="ivory"]{background:linear-gradient(135deg,#f6f1ea 50%,#c2502e 50%)}
+.themes [data-set="emerald"]{background:linear-gradient(135deg,#0e2621 50%,#f2b48c 50%)}
+.themes [data-set="coral"]{background:linear-gradient(135deg,#fff6f0 50%,#ff4f2b 50%)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200%);visibility:hidden;z-index:70;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .45s var(--ease);pointer-events:none}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:60;width:52px;height:52px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.to-top svg{width:22px;height:22px}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1100px){
+  .nav,.header .btn{display:none}
+  .burger{display:block}
+  .why__grid{grid-template-columns:repeat(2,1fr)}
+  .svc__list{grid-template-columns:1fr 1fr}
+  .svc__list .card:last-child{grid-column:span 2;flex-direction:row}
+  .svc__list .card:last-child .frame{width:46%;aspect-ratio:auto}
+  .rev__grid{grid-template-columns:1fr 1fr}
+  .rev__grid .quote:last-child{grid-column:span 2}
+  .footer__top{grid-template-columns:1fr 1fr}
+  .footer__top>.btn{justify-self:start}
+}
+@media (max-width:820px){
+  .about__grid,.contact__grid{grid-template-columns:1fr}
+  .collage{max-width:520px;width:100%;justify-self:center}
+  .pf__grid{grid-template-columns:1fr}
+  .case:first-child{grid-row:auto;min-height:460px}
+  .case{min-height:400px}
+  .why__photos{grid-template-columns:1fr}
+  .why__photos .frame:last-child{aspect-ratio:21/9}
+  .hero__row{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .section{min-height:auto}
+  .why__grid,.svc__list,.rev__grid{grid-template-columns:1fr}
+  .svc__list .card:last-child{grid-column:auto;flex-direction:column}
+  .svc__list .card:last-child .frame{width:100%;aspect-ratio:4/3.1}
+  .rev__grid .quote:last-child{grid-column:auto}
+  .why-card{min-height:0}
+  .hero__actions,.hero__actions .btn{width:100%}
+  .facts{width:100%;justify-content:space-between}
+  .form{grid-template-columns:1fr}
+  .field.half{grid-column:span 2}
+  .footer__top{grid-template-columns:1fr}
+  .footer__nav{grid-template-columns:1fr 1fr}
+  .rev__foot .btn,.footer__top>.btn{width:100%}
+  .dlg__photos{grid-template-columns:1fr}
+  .dlg__photos img{height:200px}
+  .dlg__photos img+img{display:none}
+  .themes__label{display:none}
+  .themes{left:12px;bottom:12px;gap:4px;padding:4px}.themes button{width:30px;height:30px}
+  .to-top{right:12px;bottom:12px;width:48px;height:48px}
+  .badge{width:104px;height:104px;font-size:11px}.badge b{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  [data-enter]>*{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<!--
+  Taktika — event-агентство. Одностраничный сайт.
+  Темы: noir (по умолчанию), ivory, emerald, coral — переключатель внизу слева.
+  Настройки контактов и отправки формы — в объекте CONFIG в конце файла.
+-->
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="header" id="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Taktika — на главную">Taktika<i></i></a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#about">О нас</a>
+      <a href="#why">Почему мы</a>
+      <a href="#services">Услуги</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="btn" type="button" data-open-form>Связаться с нами</button>
+    <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-label="Мобильное меню">
+  <a href="#about">О нас</a>
+  <a href="#why">Почему мы</a>
+  <a href="#services">Услуги</a>
+  <a href="#portfolio">Портфолио</a>
+  <a href="#reviews">Отзывы</a>
+  <a href="#contacts">Контакты</a>
+  <button class="btn" type="button" data-open-form>Связаться с нами</button>
+</div>
+
+<main id="main">
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero" id="top" aria-label="Главный экран">
+    <div class="hero__bg"><img src="assets/img/hero.jpg" alt="Гости поднимают бокалы за праздничным столом под гирляндами" fetchpriority="high"></div>
+    <div class="wrap hero__content" data-enter>
+      <span class="eyebrow">Event-агентство полного цикла · 10+ лет</span>
+      <h1>Мы создаём события, которые <em>западают в сердце</em></h1>
+      <p class="hero__sub">Взрываем скуку. Строим впечатления</p>
+      <div class="hero__row">
+        <div class="hero__actions">
+          <button class="btn" type="button" data-open-form>Связаться с нами
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <a class="btn btn--light" href="#portfolio">Смотреть портфолио</a>
+        </div>
+        <ul class="facts">
+          <li><b>10+</b><span>лет в событиях</span></li>
+          <li><b>100+</b><span>проектов</span></li>
+          <li><b>0</b><span>подрядчиков</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="marquee" aria-label="Свадьбы, корпоративы, частные вечеринки, фестивали">
+      <div class="marquee__track" aria-hidden="true">
+        <div class="marquee__group"><span>Свадьбы</span><i></i><span>Корпоративы</span><i></i><span>Частные вечеринки</span><i></i><span>Фестивали</span><i></i><span>Свадьбы</span><i></i><span>Корпоративы</span><i></i><span>Частные вечеринки</span><i></i><span>Фестивали</span><i></i></div>
+        <div class="marquee__group"><span>Свадьбы</span><i></i><span>Корпоративы</span><i></i><span>Частные вечеринки</span><i></i><span>Фестивали</span><i></i><span>Свадьбы</span><i></i><span>Корпоративы</span><i></i><span>Частные вечеринки</span><i></i><span>Фестивали</span><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. ABOUT ============ -->
+  <section class="section about" id="about">
+    <div class="wrap about__grid">
+      <div class="about__text">
+        <span class="eyebrow">О нас</span>
+        <h2>Превращаем ваш день в событие</h2>
+        <p class="lead">Мы — команда профессионалов с более чем 10‑летним опытом в организации мероприятий. Создаём эмоции, продумываем каждый штрих, обеспечиваем безупречное исполнение.</p>
+        <div class="about__mission"><b>Миссия</b><p>Делать ваши события уникальными и памятными.</p></div>
+        <div><a class="btn btn--ghost" href="#services">Посмотреть услуги</a></div>
+      </div>
+      <div class="collage">
+        <div class="frame c-main"><img src="assets/img/about-hall.jpg" alt="Банкетный зал с круглыми столами и цветочными композициями" loading="lazy"></div>
+        <div class="frame c-small"><img src="assets/img/about-rings.jpg" alt="Руки жениха и невесты с обручальными кольцами и букетом" loading="lazy"></div>
+        <div class="badge" aria-hidden="true"><div><b>10+</b>лет<br>опыта</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. WHY ============ -->
+  <section class="section why" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Почему мы</span>
+        <h2>Taktika — это event, который вы запомните надолго</h2>
+      </div>
+      <div class="why__grid">
+        <article class="why-card">
+          <span class="why-card__num">01</span>
+          <h3>Индивидуальный подход</h3>
+          <p>Каждый клиент — центр внимания.</p>
+          <span class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
+        </article>
+        <article class="why-card">
+          <span class="why-card__num">02</span>
+          <h3>Опыт 10+ лет</h3>
+          <p>За плечами сотни успешных проектов.</p>
+          <span class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></span>
+        </article>
+        <article class="why-card">
+          <span class="why-card__num">03</span>
+          <h3>Полный цикл</h3>
+          <p>От идеи до реализации, без подрядчиков.</p>
+          <span class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span>
+        </article>
+        <article class="why-card">
+          <span class="why-card__num">04</span>
+          <h3>Собственный штат</h3>
+          <p>Мы обеспечиваем качество на каждом этапе.</p>
+          <span class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+        </article>
+      </div>
+      <div class="why__photos">
+        <div class="frame"><img src="assets/img/why-table.jpg" alt="Длинный банкетный стол с цветами и бокалами" loading="lazy"></div>
+        <div class="frame"><img src="assets/img/why-guests.jpg" alt="Гости общаются за праздничным ужином" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. SERVICES ============ -->
+  <section class="section services" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Услуги</span>
+        <h2>Нас любят, потому что мы умеем</h2>
+      </div>
+      <div class="svc__list">
+        <article class="card">
+          <div class="frame"><img src="assets/img/svc-wedding.jpg" alt="Свадебная арка с цветами в саду" loading="lazy"></div>
+          <div class="card__body">
+            <h3>Свадьбы</h3>
+            <p>Организуем свадьбы любого стиля — от классики до современного минимализма.</p>
+            <ul class="tags"><li>Выездная церемония</li><li>Банкет</li><li>Оформление</li><li>Развлечения</li></ul>
+            <button class="card__cta" type="button" data-open-form="Свадьба">Обсудить свадьбу <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="frame"><img src="assets/img/svc-corporate.jpg" alt="Конференция: спикеры на сцене перед залом" loading="lazy"></div>
+          <div class="card__body">
+            <h3>Корпоративы</h3>
+            <p>Проведём корпоратив любой сложности.</p>
+            <ul class="tags"><li>Тимбилдинги</li><li>Конференции</li><li>Вечеринки</li><li>Бренд‑активности</li></ul>
+            <button class="card__cta" type="button" data-open-form="Корпоратив">Обсудить корпоратив <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="frame"><img src="assets/img/svc-private.jpg" alt="Разноцветные воздушные шары под потолком" loading="lazy"></div>
+          <div class="card__body">
+            <h3>Частные вечеринки</h3>
+            <p>Создаём атмосферу, о которой будут говорить.</p>
+            <ul class="tags"><li>Дни рождения</li><li>Годовщины</li><li>Юбилеи</li></ul>
+            <button class="card__cta" type="button" data-open-form="Частная вечеринка">Обсудить праздник <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. PORTFOLIO ============ -->
+  <section class="section portfolio" id="portfolio">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Портфолио</span>
+        <h2>От ваших мыслей до реализации</h2>
+      </div>
+      <div class="pf__grid">
+        <button class="case" type="button" data-case="italy">
+          <img src="assets/img/pf-italy.jpg" alt="Банкетный стол в саду с цветами и свечами" loading="lazy">
+          <span class="case__body">
+            <span class="case__tag">Свадьба · 50 гостей</span>
+            <h3>Свадьба в стиле «Тихая Италия» — Оля и Никита</h3>
+            <p>Выездная церемония + банкет с концепцией: тосканский сад с вечерним свечением.</p>
+            <span class="case__more">Открыть кейс <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
+        </button>
+        <button class="case" type="button" data-case="playsoft">
+          <img src="assets/img/pf-playsoft.jpg" alt="Диджей за пультом на вечеринке" loading="lazy">
+          <span class="case__body">
+            <span class="case__tag">Корпоратив · тимбилдинг</span>
+            <h3>Корпоратив для IT‑компании PLAYSOFT</h3>
+            <span class="case__more">Открыть кейс <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
+        </button>
+        <button class="case" type="button" data-case="karelia">
+          <img src="assets/img/pf-karelia.jpg" alt="Деревянный причал на лесном озере" loading="lazy">
+          <span class="case__body">
+            <span class="case__tag">Частное мероприятие</span>
+            <h3>Юбилей 50 лет на озере в Карелии</h3>
+            <span class="case__more">Открыть кейс <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. REVIEWS ============ -->
+  <section class="section reviews" id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Отзывы</span>
+        <h2>Нам уже доверились</h2>
+      </div>
+      <div class="rev__grid">
+        <figure class="quote">
+          <div class="stars" aria-label="Оценка 5 из 5"></div>
+          <blockquote>«Мы до сих пор не верим, что всё это было с нами. Ребята сделали не просто свадьбу, а волшебную историю, где всё — от первой встречи до финального салюта — было про нас. Чуткость, вкус, спокойствие и идеальная организация. Спасибо, что превзошли ожидания!»</blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">ОА</span><div><b>Ольга и Артём</b><span>Свадьба</span></div></figcaption>
+        </figure>
+        <figure class="quote">
+          <div class="stars" aria-label="Оценка 5 из 5"></div>
+          <blockquote>«Команда организовала нам не просто праздник, а мощный заряд для всей команды. Всё — от сценария до мелочей вроде бокалов и лейблов на подарках — было на уровне. Мы ощутили заботу, а сотрудники — эмоции. И всё это — в срок и без нервов. Работать с вами легко!»</blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">HR</span><div><b>HR-директор, TECHSPOT</b><span>Корпоратив</span></div></figcaption>
+        </figure>
+        <figure class="quote">
+          <div class="stars" aria-label="Оценка 5 из 5"></div>
+          <blockquote>«Это был лучший день рождения в моей жизни. Вы почувствовали меня с полуслова и создали пространство, где было красиво, вкусно и по‑настоящему моё. Гости до сих пор спрашивают, кто всё это организовал. Спасибо за стиль, за заботу и эмоции!»</blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">АЛ</span><div><b>Анна Л., 35 лет</b><span>Частная вечеринка</span></div></figcaption>
+        </figure>
+      </div>
+      <div class="rev__foot">
+        <p>Ваше событие может стать следующей историей.</p>
+        <button class="btn" type="button" data-open-form>Заказать консультацию <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTS ============ -->
+  <section class="section contact" id="contacts">
+    <div class="contact__bg"><img src="assets/img/close.jpg" alt="" loading="lazy"></div>
+    <div class="wrap contact__grid">
+      <div>
+        <span class="eyebrow">Контакты</span>
+        <h2 style="margin-top:18px">Расскажите о своём событии</h2>
+        <p class="lead" style="margin-top:20px">Оставьте заявку — перезвоним в течение рабочего дня, обсудим идею и предложим концепцию.</p>
+        <div class="channels">
+          <a class="channel" data-social="telegram" target="_blank" rel="noopener"><img src="assets/icons/telegram.svg" alt="" width="30" height="30"><div><b>Telegram</b><span>Ответим за 15 минут</span></div></a>
+          <a class="channel" data-social="whatsapp" target="_blank" rel="noopener"><img src="assets/icons/whatsapp.svg" alt="" width="30" height="30"><div><b>WhatsApp</b><span>Пишите в любое время</span></div></a>
+          <a class="channel" data-social="email"><img src="assets/icons/maildotru.svg" alt="" width="30" height="30"><div><b data-email-text>Почта</b><span>Для смет и брифов</span></div></a>
+        </div>
+      </div>
+      <div class="form-card" data-form-slot="Связаться с нами"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="logo" href="#top" aria-label="Taktika — наверх">Taktika<i></i></a>
+        <p>Event-агентство полного цикла: свадьбы, корпоративы, частные вечеринки и фестивали.</p>
+        <div class="socials">
+          <a data-social="vk" target="_blank" rel="noopener" aria-label="ВКонтакте"><img src="assets/icons/vk.svg" alt=""></a>
+          <a data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icons/instagram.svg" alt=""></a>
+          <a data-social="telegram" target="_blank" rel="noopener" aria-label="Telegram"><img src="assets/icons/telegram.svg" alt=""></a>
+          <a data-social="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="assets/icons/whatsapp.svg" alt=""></a>
+        </div>
+      </div>
+      <nav class="footer__nav" aria-label="Меню в подвале">
+        <a class="link" href="#about">О нас</a>
+        <a class="link" href="#why">Почему мы</a>
+        <a class="link" href="#services">Услуги</a>
+        <a class="link" href="#portfolio">Портфолио</a>
+        <a class="link" href="#reviews">Отзывы</a>
+        <a class="link" href="#contacts">Контакты</a>
+      </nav>
+      <button class="btn" type="button" data-open-form>Заказать консультацию</button>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year></span> Taktika. Все права защищены.</span>
+      <nav aria-label="Документы">
+        <button type="button" data-open-doc="privacy">Политика конфиденциальности</button>
+        <button type="button" data-open-doc="terms">Условия обслуживания</button>
+      </nav>
+      <span>Фото: Unsplash</span>
+    </div>
+    <div class="footer__word" aria-hidden="true">Taktika</div>
+  </div>
+</footer>
+
+<!-- Theme switcher -->
+<div class="themes" role="group" aria-label="Цветовая тема">
+  <span class="themes__label">Тема</span>
+  <button type="button" data-set="noir" aria-label="Тема: ночь и шампанское"></button>
+  <button type="button" data-set="ivory" aria-label="Тема: слоновая кость и терракота"></button>
+  <button type="button" data-set="emerald" aria-label="Тема: изумруд и персик"></button>
+  <button type="button" data-set="coral" aria-label="Тема: коралл"></button>
+</div>
+<button class="to-top" type="button" aria-label="Наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ DIALOGS ============ -->
+<dialog id="dlg-form" aria-labelledby="dlg-form-title">
+  <div class="dlg">
+    <button class="dlg__close" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="form-card" data-form-slot="Заказать консультацию" data-title-id="dlg-form-title"></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-case" aria-labelledby="dlg-case-title">
+  <div class="dlg">
+    <button class="dlg__close" type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="dlg__photos"><img alt="" data-case-img1><img alt="" data-case-img2></div>
+    <div class="dlg__body">
+      <ul class="tags dlg__meta" data-case-tags></ul>
+      <h3 id="dlg-case-title" data-case-title></h3>
+      <p data-case-text></p>
+      <div><button class="btn" type="button" data-case-cta>Хочу такое же событие <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-doc" aria-labelledby="dlg-doc-title">
+  <div class="dlg">
+    <button class="dlg__close" type="button" data-close aria-label="Закрыть" style="background:var(--bg-2);color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="dlg__body doc" data-doc-body></div>
+  </div>
+</dialog>
+
+<template id="tpl-form">
+  <div class="form-wrap">
+    <h3 data-form-title></h3>
+    <p>Ответим в течение рабочего дня. Консультация бесплатная.</p>
+    <form class="form" novalidate>
+      <input class="honeypot" type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field half"><label data-for="name">Ваше имя</label><input data-id="name" name="name" type="text" autocomplete="name" required minlength="2"><span class="err">Как к вам обращаться?</span></div>
+      <div class="field half"><label data-for="phone">Телефон</label><input data-id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required><span class="err">Введите номер полностью</span></div>
+      <div class="field half"><label data-for="type">Тип события</label>
+        <select data-id="type" name="type" required>
+          <option value="">Выберите</option><option>Свадьба</option><option>Корпоратив</option><option>Частная вечеринка</option><option>Фестиваль</option><option>Другое</option>
+        </select><span class="err">Выберите тип события</span></div>
+      <div class="field half"><label data-for="date">Дата (примерно)</label><input data-id="date" name="date" type="date"></div>
+      <div class="field half"><label data-for="guests">Гостей</label>
+        <select data-id="guests" name="guests"><option value="">Пока не знаю</option><option>до 30</option><option>30–80</option><option>80–150</option><option>150+</option></select></div>
+      <div class="field half"><label data-for="contact">Как связаться</label>
+        <select data-id="contact" name="contact"><option>Звонок</option><option>Telegram</option><option>WhatsApp</option></select></div>
+      <div class="field"><label data-for="message">Пара слов об идее</label><textarea data-id="message" name="message" rows="3"></textarea></div>
+      <label class="check"><input type="checkbox" name="consent" required><span>Согласен(на) с <button type="button" data-open-doc="privacy">политикой конфиденциальности</button></span></label>
+      <button class="btn" type="submit">Отправить заявку <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="form-status" aria-live="polite"></p>
+    </form>
+    <div class="success" role="status">
+      <span class="success__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
+      <h3>Заявка отправлена!</h3>
+      <p data-success-text>Мы свяжемся с вами в течение рабочего дня.</p>
+      <button class="btn btn--ghost" type="button" data-reset>Отправить ещё одну</button>
+    </div>
+  </div>
+</template>
+
+<script>
+/* ======================================================
+   CONFIG — замените на реальные данные компании
+   ====================================================== */
+const CONFIG = {
+  // Куда отправлять заявки. Варианты:
+  //  1) URL формы Formspree / Getform / своего бэкенда (POST JSON), например "https://formspree.io/f/XXXXXX"
+  //  2) Telegram-бот: укажите botToken и chatId (лучше проксировать через свой сервер)
+  //  Если ничего не задано — заявка открывается письмом в почтовом клиенте на email ниже.
+  formEndpoint: "",
+  telegramBot: { token: "", chatId: "" },
+  email: "hello@taktika.example",
+  social: {
+    vk: "https://vk.com/",
+    instagram: "https://instagram.com/",
+    telegram: "https://t.me/",
+    whatsapp: "https://wa.me/"
+  }
+};
+
+const CASES = {
+  italy: {
+    title: "Свадьба в стиле «Тихая Италия» — Оля и Никита",
+    text: "Выездная церемония + банкет на 50 гостей с концепцией: тосканский сад с вечерним свечением. Слёзы на церемонии, танцы до утра, 100% попадание в мечту пары.",
+    tags: ["Свадьба", "50 гостей", "Выездная церемония", "Банкет"],
+    img: ["assets/img/pf-italy.jpg", "assets/img/pf-italy2.jpg"],
+    alt: ["Банкетный стол в саду с цветами", "Цветочный проход к свадебной арке"],
+    type: "Свадьба"
+  },
+  playsoft: {
+    title: "Корпоратив для IT‑компании PLAYSOFT",
+    text: "Создали летний выездной тимбилдинг с квестом по мотивам сериалов, персонализированным мерчем и зоной чилла с диджеем.",
+    tags: ["Корпоратив", "Тимбилдинг", "Квест", "Мерч", "DJ"],
+    img: ["assets/img/pf-playsoft.jpg", "assets/img/pf-play2.jpg"],
+    alt: ["Диджей за пультом", "Конфетти над танцполом"],
+    type: "Корпоратив"
+  },
+  karelia: {
+    title: "Частное мероприятие: юбилей 50 лет",
+    text: "Организовали закрытый семейный праздник на берегу озера в Карелии. Душевно, эстетично, незабываемо.",
+    tags: ["Юбилей", "Карелия", "Семейный праздник"],
+    img: ["assets/img/pf-karelia.jpg", "assets/img/pf-kar2.jpg"],
+    alt: ["Причал на лесном озере", "Сервированный стол с красными салфетками"],
+    type: "Частная вечеринка"
+  }
+};
+
+const DOCS = {
+  privacy: `<h3 id="dlg-doc-title" style="font-size:26px;margin-top:0">Политика конфиденциальности</h3>
+    <p>Taktika уважает вашу приватность. Документ описывает, какие данные мы собираем через сайт и как ими пользуемся.</p>
+    <h3>Какие данные мы получаем</h3>
+    <ul><li>Имя и номер телефона, которые вы указываете в форме заявки.</li><li>Сведения о мероприятии: тип, дата, число гостей, пожелания.</li></ul>
+    <h3>Зачем</h3>
+    <ul><li>Чтобы связаться с вами, ответить на вопросы и подготовить предложение.</li><li>Мы не передаём данные третьим лицам и не используем их для рассылок без вашего согласия.</li></ul>
+    <h3>Хранение и удаление</h3>
+    <p>Данные хранятся не дольше, чем нужно для работы над вашим запросом. Чтобы удалить их, напишите нам на <a class="link" data-email-link></a>.</p>
+    <h3>Cookies</h3>
+    <p>Сайт сохраняет в браузере только выбранную цветовую тему. Аналитические и рекламные cookies не используются.</p>`,
+  terms: `<h3 id="dlg-doc-title" style="font-size:26px;margin-top:0">Условия обслуживания</h3>
+    <p>Эти условия описывают, как мы работаем с клиентами. Точные сроки и суммы фиксируются в договоре на каждое мероприятие.</p>
+    <h3>Консультация</h3>
+    <p>Первая консультация и черновая концепция бесплатны и ни к чему вас не обязывают.</p>
+    <h3>Договор и оплата</h3>
+    <ul><li>Работа начинается после подписания договора и согласования сметы.</li><li>График оплат и условия переноса даты прописываются в договоре.</li></ul>
+    <h3>Изменения и отмена</h3>
+    <p>Вы можете вносить изменения в концепцию на этапе подготовки. Условия отмены и возврата зависят от уже понесённых затрат (аренда площадки, закупки) и указываются в договоре.</p>
+    <h3>Связь</h3>
+    <p>Вопросы по условиям — на <a class="link" data-email-link></a>.</p>`
+};
+
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement;
+  const toastEl = $(".toast");
+  let toastT;
+  const toast = (msg) => { toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("show"), 2600); };
+
+  /* ---- year, social links, email ---- */
+  $$("[data-year]").forEach(e => e.textContent = new Date().getFullYear());
+  $$("[data-social]").forEach(a => {
+    const k = a.dataset.social;
+    if (k === "email") { a.href = "mailto:" + CONFIG.email; a.querySelector("[data-email-text]").textContent = CONFIG.email; }
+    else a.href = CONFIG.social[k];
+  });
+
+  /* ---- themes ---- */
+  const THEME_COLORS = { noir: "#121110", ivory: "#f6f1ea", emerald: "#0e2621", coral: "#fff6f0" };
+  const NAMES = { noir: "Ночь и шампанское", ivory: "Слоновая кость", emerald: "Изумруд", coral: "Коралл" };
+  const setTheme = (t, announce) => {
+    if (!THEME_COLORS[t]) t = "noir";
+    root.dataset.theme = t;
+    $('meta[name="theme-color"]').content = THEME_COLORS[t];
+    $$(".themes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.set === t));
+    try { localStorage.setItem("taktika-theme", t); } catch (e) {}
+    if (announce) toast("Тема: " + NAMES[t]);
+  };
+  const urlTheme = new URLSearchParams(location.search).get("theme");
+  let saved = null; try { saved = localStorage.getItem("taktika-theme"); } catch (e) {}
+  setTheme(urlTheme || saved || "noir");
+  $$(".themes button").forEach(b => b.addEventListener("click", () => setTheme(b.dataset.set, true)));
+
+  /* ---- header + active nav + to-top ---- */
+  const header = $("#header"), toTop = $(".to-top");
+  const onScroll = () => {
+    const y = scrollY;
+    header.classList.toggle("is-solid", y > 40 || document.body.classList.contains("menu-open"));
+    toTop.classList.toggle("show", y > innerHeight * 1.2);
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+  const navLinks = $$(".nav a");
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  $$("main section[id]").forEach(s => io.observe(s));
+
+  /* ---- mobile menu ---- */
+  const burger = $(".burger");
+  const setMenu = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+    document.body.style.overflow = open ? "hidden" : "";
+    onScroll();
+  };
+  burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+  $$("#mobile-menu a, #mobile-menu button").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("menu-open")) setMenu(false); });
+  addEventListener("resize", () => { if (innerWidth > 1100) setMenu(false); });
+
+  /* ---- stars ---- */
+  const star = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
+  $$(".stars").forEach(s => s.innerHTML = star.repeat(5));
+
+  /* ---- dialogs ---- */
+  const openDlg = (d) => { if (!d.open) d.showModal(); document.body.style.overflow = "hidden"; };
+  $$("dialog").forEach(d => {
+    d.addEventListener("close", () => { if (!$$("dialog").some(x => x.open)) document.body.style.overflow = ""; });
+    d.addEventListener("click", e => { if (e.target === d) d.close(); });
+    $$("[data-close]", d).forEach(b => b.addEventListener("click", () => d.close()));
+  });
+
+  /* ---- docs ---- */
+  const dlgDoc = $("#dlg-doc");
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-open-doc]"); if (!b) return;
+    e.preventDefault();
+    $("[data-doc-body]", dlgDoc).innerHTML = DOCS[b.dataset.openDoc];
+    $$("[data-email-link]", dlgDoc).forEach(a => { a.href = "mailto:" + CONFIG.email; a.textContent = CONFIG.email; });
+    openDlg(dlgDoc);
+  });
+
+  /* ---- forms ---- */
+  const tpl = $("#tpl-form");
+  let uid = 0;
+  const mountForm = (slot) => {
+    const node = tpl.content.cloneNode(true);
+    const n = ++uid;
+    $$("[data-id]", node).forEach(el => { el.id = `f${n}-${el.dataset.id}`; });
+    $$("[data-for]", node).forEach(l => l.htmlFor = `f${n}-${l.dataset.for}`);
+    const title = $("[data-form-title]", node);
+    title.textContent = slot.dataset.formSlot;
+    if (slot.dataset.titleId) title.id = slot.dataset.titleId;
+    slot.appendChild(node);
+    wireForm(slot);
+  };
+
+  const phoneMask = (input) => {
+    input.addEventListener("input", () => {
+      let d = input.value.replace(/\D/g, "");
+      if (!d) { input.value = ""; return; }
+      if (d[0] === "8") d = "7" + d.slice(1);
+      if (d[0] !== "7") d = "7" + d;
+      d = d.slice(0, 11);
+      let out = "+7";
+      if (d.length > 1) out += " (" + d.slice(1, 4);
+      if (d.length >= 4) out += ")";
+      if (d.length > 4) out += " " + d.slice(4, 7);
+      if (d.length > 7) out += "-" + d.slice(7, 9);
+      if (d.length > 9) out += "-" + d.slice(9, 11);
+      input.value = out;
+    });
+  };
+
+  const validate = (form) => {
+    let ok = true, first = null;
+    const mark = (el, bad) => { (el.closest(".field") || el.closest(".check")).classList.toggle("invalid", bad); if (bad) { ok = false; first = first || el; } };
+    const name = form.elements.name, phone = form.elements.phone, type = form.elements.type, consent = form.elements.consent;
+    mark(name, name.value.trim().length < 2);
+    mark(phone, phone.value.replace(/\D/g, "").length !== 11);
+    mark(type, !type.value);
+    mark(consent, !consent.checked);
+    if (first) first.focus();
+    return ok;
+  };
+
+  const send = async (data) => {
+    const text = `Новая заявка с сайта Taktika\n\nИмя: ${data.name}\nТелефон: ${data.phone}\nСобытие: ${data.type}\nДата: ${data.date || "—"}\nГостей: ${data.guests || "—"}\nСвязь: ${data.contact}\nИдея: ${data.message || "—"}`;
+    if (CONFIG.formEndpoint) {
+      const r = await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return "sent";
+    }
+    if (CONFIG.telegramBot.token && CONFIG.telegramBot.chatId) {
+      const r = await fetch(`https://api.telegram.org/bot${CONFIG.telegramBot.token}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: CONFIG.telegramBot.chatId, text }) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return "sent";
+    }
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Заявка: " + data.type)}&body=${encodeURIComponent(text)}`;
+    return "mail";
+  };
+
+  const wireForm = (slot) => {
+    const form = $("form", slot), success = $(".success", slot), status = $(".form-status", form), btn = $('button[type="submit"]', form);
+    phoneMask(form.elements.phone);
+    const today = new Date().toISOString().slice(0, 10);
+    form.elements.date.min = today;
+    $$("input,select,textarea", form).forEach(el => el.addEventListener("input", () => { const w = el.closest(".field,.check"); if (w) w.classList.remove("invalid"); }));
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (form.elements.company_site.value) return; // бот
+      if (!validate(form)) { status.textContent = "Проверьте выделенные поля"; return; }
+      const data = Object.fromEntries(new FormData(form));
+      delete data.company_site; delete data.consent;
+      btn.disabled = true; status.textContent = "Отправляем…";
+      try {
+        const how = await send(data);
+        $("[data-success-text]", success).textContent = how === "mail"
+          ? "Мы открыли письмо с вашей заявкой в почтовом приложении — нажмите «Отправить», и мы свяжемся с вами."
+          : `Спасибо, ${data.name}! Мы свяжемся с вами в течение рабочего дня.`;
+        form.hidden = true; success.classList.add("show"); status.textContent = "";
+        form.reset();
+      } catch (err) {
+        status.textContent = "Не удалось отправить. Напишите нам в Telegram или на " + CONFIG.email;
+      } finally { btn.disabled = false; }
+    });
+    $("[data-reset]", slot).addEventListener("click", () => { success.classList.remove("show"); form.hidden = false; form.elements.name.focus(); });
+  };
+  $$("[data-form-slot]").forEach(mountForm);
+
+  const dlgForm = $("#dlg-form");
+  const openForm = (type) => {
+    const slot = $("[data-form-slot]", dlgForm);
+    const form = $("form", slot);
+    $(".success", slot).classList.remove("show"); form.hidden = false;
+    if (type) form.elements.type.value = type;
+    openDlg(dlgForm);
+    setTimeout(() => form.elements.name.focus(), 50);
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-open-form]"); if (!b) return;
+    const d = b.closest("dialog"); if (d) d.close();
+    openForm(b.dataset.openForm);
+  });
+
+  /* ---- portfolio cases ---- */
+  const dlgCase = $("#dlg-case");
+  let currentType = "";
+  $$("[data-case]").forEach(btn => btn.addEventListener("click", () => {
+    const c = CASES[btn.dataset.case];
+    const [i1, i2] = [$("[data-case-img1]", dlgCase), $("[data-case-img2]", dlgCase)];
+    i1.src = c.img[0]; i1.alt = c.alt[0]; i2.src = c.img[1]; i2.alt = c.alt[1];
+    $("[data-case-title]", dlgCase).textContent = c.title;
+    $("[data-case-text]", dlgCase).textContent = c.text;
+    $("[data-case-tags]", dlgCase).innerHTML = c.tags.map(t => `<li>${t}</li>`).join("");
+    currentType = c.type;
+    openDlg(dlgCase);
+  }));
+  $("[data-case-cta]", dlgCase).addEventListener("click", () => { dlgCase.close(); openForm(currentType); });
+})();
+</script>
+</body>
+</html>
